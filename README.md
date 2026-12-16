@@ -1,4 +1,4 @@
-# advisor-escalation-loop
+# When an agent should consult an advisor
 
 A minimal, offline simulation of the **advisor pattern** for agents: a
 cheap executor model runs the task loop, and an expensive frontier model
@@ -40,16 +40,7 @@ of study rather than any particular API.
 
 ## How the escalation loop works
 
-```mermaid
-flowchart TD
-    S[Next task step] --> E[Executor attempts step<br/>cheap rate]
-    E -->|success| S
-    E -->|fails twice| A[Consult advisor<br/>400-700 tokens at frontier rate]
-    A --> H[Advice injected into executor context]
-    H --> R[Executor retries with guidance]
-    R -->|success| S
-    R -->|fails| F[Task failed]
-```
+![When an agent should consult an advisor · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
